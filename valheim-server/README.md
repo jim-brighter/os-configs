@@ -35,25 +35,13 @@ curl -fsSL https://awscli.amazonaws.com/v2/install.sh | sudo bash -s -- --system
 ```
 
 ## As vhserver
-### box86
-```bash
-git clone https://github.com/ptitSeb/box86;
-cd ~/box86;
-mkdir build;
-cd build;
-cmake .. -DRPI4ARM64=1 -DCMAKE_BUILD_TYPE=RelWithDebInfo;
-make -j$(nproc);
-sudo make install;
-sudo systemctl restart systemd-binfmt;
-```
-
-### box64
+### box64 with 32-bit support
 ```bash
 git clone https://github.com/ptitSeb/box64.git;
 cd ~/box64;
 mkdir build;
 cd build;
-cmake .. -DRPI4ARM64=1 -DCMAKE_BUILD_TYPE=RelWithDebInfo;
+cmake .. -DRPI4ARM64=1 -DBOX32=ON -DBOX32_BINFMT=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo;
 make -j$(nproc);
 sudo make install;
 sudo systemctl restart systemd-binfmt;

@@ -41,7 +41,7 @@ git clone https://github.com/ptitSeb/box64.git;
 cd ~/box64;
 mkdir build;
 cd build;
-cmake .. -DRPI4ARM64=1 -DBOX32=ON -DBOX32_BINFMT=ON -DCMAKE_BUILD_TYPE=RelWithDebInfo;
+cmake .. -DRPI5ARM64=1 -DCMAKE_BUILD_TYPE=RelWithDebInfo;
 make -j$(nproc);
 sudo make install;
 sudo systemctl restart systemd-binfmt;
